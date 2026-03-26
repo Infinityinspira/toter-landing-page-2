@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toter — India's Doorstep Recycling Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest:    #152e1e;
+      --moss:      #2a5c3a;
+      --leaf:      #3d8c55;
+      --mint:      #a8d5b5;
+      --cream:     #f5efe3;
+      --sand:      #e8dcc8;
+      --ember:     #d95f2b;
+      --charcoal:  #1a1a18;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      background: transparent;
+      mix-blend-mode: normal;
+      transition: background .4s;
+    }
+    nav.scrolled { background: rgba(21,46,30,.93); backdrop-filter: blur(8px); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 900;
+      color: var(--cream); letter-spacing: -.5px;
+    }
+    .nav-logo span { color: var(--mint); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(245,239,227,.75); font-size: .9rem; font-weight: 500; text-decoration: none; letter-spacing: .5px; transition: color .2s; }
+    .nav-links a:hover { color: var(--mint); }
+    .nav-cta {
+      background: var(--ember); color: #fff;
+      padding: 10px 24px; border-radius: 40px;
+      font-weight: 500; font-size: .9rem;
+      text-decoration: none; letter-spacing: .3px;
+      transition: transform .2s, background .2s;
+    }
+    .nav-cta:hover { background: #bf4e21; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--forest);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(61,140,85,.18) 0%, transparent 65%),
+                  radial-gradient(ellipse at 10% 80%, rgba(217,95,43,.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-texture {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none; opacity: .6;
+    }
+    .hero-content {
+      padding: 120px 60px 80px;
+      position: relative; z-index: 2;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(168,213,181,.12); border: 1px solid rgba(168,213,181,.25);
+      color: var(--mint); padding: 6px 16px; border-radius: 40px;
+      font-size: .8rem; font-family: 'Space Mono', monospace;
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-tag::before { content: '♻'; font-size: 1em; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+      font-weight: 900; line-height: 1.04;
+      color: var(--cream);
+      margin-bottom: 24px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 em { font-style: italic; color: var(--mint); }
+    .hero-sub {
+      font-size: 1.1rem; line-height: 1.7;
+      color: rgba(245,239,227,.65);
+      max-width: 440px; margin-bottom: 44px;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; align-items: center;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--ember); color: #fff;
+      padding: 16px 36px; border-radius: 50px;
+      font-weight: 500; font-size: 1rem;
+      text-decoration: none; letter-spacing: .2px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(217,95,43,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(217,95,43,.4); }
+    .btn-ghost {
+      color: var(--mint); font-weight: 500;
+      text-decoration: none; font-size: .95rem;
+      display: flex; align-items: center; gap: 6px;
+      border-bottom: 1px solid rgba(168,213,181,.35);
+      padding-bottom: 2px;
+      transition: border-color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--mint); }
+
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 120px 60px 80px 20px;
+      animation: fadeUp .9s .15s ease both;
+    }
+    .big-circle {
+      width: min(380px, 90%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(from 200deg, var(--leaf) 0%, var(--moss) 30%, var(--forest) 55%, #0d2416 80%, var(--leaf) 100%);
+      box-shadow: 0 0 80px rgba(61,140,85,.35);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+    }
+    .big-circle::after {
+      content: '';
+      position: absolute; inset: 18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(168,213,181,.25);
+    }
+    .circle-icon { font-size: 5rem; animation: spin 18s linear infinite; }
+    .circle-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.1rem;
+      color: var(--mint); margin-top: 8px;
+    }
+    .float-chips {
+      position: absolute; width: 100%; height: 100%;
+    }
+    .chip {
+      position: absolute;
+      background: rgba(21,46,30,.85);
+      border: 1px solid rgba(168,213,181,.25);
+      border-radius: 12px; padding: 10px 16px;
+      color: var(--cream); font-size: .8rem;
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+      animation: float 4s ease-in-out infinite;
+    }
+    .chip:nth-child(1) { top: 12%; left: -10%; animation-delay: 0s; }
+    .chip:nth-child(2) { top: 65%; left: -12%; animation-delay: 1.5s; }
+    .chip:nth-child(3) { top: 20%; right: -8%; animation-delay: .8s; }
+    .chip:nth-child(4) { bottom: 10%; right: -5%; animation-delay: 2.2s; }
+    .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
+    .chip-dot.orange { background: var(--ember); }
+
+    /* ── IMPACT BAND ── */
+    .impact-band {
+      background: var(--moss);
+      padding: 28px 60px;
+      display: flex; gap: 0; justify-content: center;
+      overflow: hidden;
+    }
+    .stat-item {
+      flex: 1; text-align: center;
+      padding: 12px 20px;
+      border-right: 1px solid rgba(168,213,181,.2);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 900;
+      color: var(--cream);
+    }
+    .stat-num span { color: var(--mint); }
+    .stat-label { font-size: .8rem; color: rgba(245,239,227,.6); letter-spacing: .5px; margin-top: 2px; }
+
+    /* ── HOW IT WORKS ── */
+    section { padding: 100px 60px; }
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: .75rem; color: var(--ember);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: #555; line-height: 1.7; max-width: 500px;
+    }
+    .hiw-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center; margin-top: 70px;
+    }
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: flex; gap: 24px;
+      padding: 32px 0; border-bottom: 1px solid var(--sand);
+      cursor: pointer;
+      transition: padding-left .2s;
+    }
+    .step:last-child { border-bottom: none; }
+    .step:hover { padding-left: 8px; }
+    .step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: .8rem; color: var(--ember);
+      font-weight: 700; padding-top: 4px;
+      min-width: 28px;
+    }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step-desc { font-size: .95rem; color: #666; line-height: 1.65; }
+
+    .hiw-card {
+      background: var(--forest);
+      border-radius: 28px;
+      padding: 50px 40px;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hiw-card::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(61,140,85,.3), transparent 70%);
+    }
+    .card-icon { font-size: 3.5rem; margin-bottom: 24px; }
+    .card-headline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.8rem; line-height: 1.2;
+      margin-bottom: 20px; color: var(--mint);
+    }
+    .card-text { font-size: .95rem; line-height: 1.7; color: rgba(245,239,227,.65); }
+    .card-badge {
+      display: inline-block;
+      margin-top: 24px;
+      background: rgba(168,213,181,.12); border: 1px solid rgba(168,213,181,.25);
+      color: var(--mint); padding: 8px 18px; border-radius: 30px;
+      font-size: .8rem; font-family: 'Space Mono', monospace;
+      letter-spacing: .5px;
+    }
+
+    /* ── WASTE TYPES ── */
+    .waste-section { background: var(--sand); padding: 100px 60px; }
+    .waste-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px; margin-top: 60px;
+    }
+    .waste-card {
+      background: var(--cream);
+      border-radius: 20px; padding: 32px 20px;
+      text-align: center;
+      border: 1px solid transparent;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      cursor: default;
+    }
+    .waste-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--mint);
+      box-shadow: 0 12px 28px rgba(42,92,58,.12);
+    }
+    .waste-emoji { font-size: 2.4rem; display: block; margin-bottom: 12px; }
+    .waste-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; margin-bottom: 4px;
+    }
+    .waste-note { font-size: .78rem; color: #888; }
+
+    /* ── IMPACT ── */
+    .impact-section {
+      background: var(--charcoal);
+      padding: 100px 60px;
+      color: var(--cream);
+    }
+    .impact-section .section-title { color: var(--cream); }
+    .impact-section .section-sub { color: rgba(245,239,227,.6); }
+    .impact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 60px;
+    }
+    .impact-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 36px 30px;
+      transition: background .25s, border-color .25s;
+    }
+    .impact-card:hover {
+      background: rgba(61,140,85,.08);
+      border-color: rgba(168,213,181,.25);
+    }
+    .impact-icon { font-size: 2rem; margin-bottom: 20px; }
+    .impact-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900; color: var(--mint);
+      line-height: 1;
+    }
+    .impact-desc { font-size: .9rem; color: rgba(245,239,227,.6); margin-top: 8px; line-height: 1.6; }
+
+    /* ── TESTIMONIAL ── */
+    .testi-section { padding: 100px 60px; background: var(--cream); }
+    .testi-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px; margin-top: 60px;
+    }
+    .testi-card {
+      background: var(--sand);
+      border-radius: 20px; padding: 36px 28px;
+      position: relative;
+    }
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; color: var(--mint);
+      line-height: 1; margin-bottom: 12px;
+    }
+    .testi-text { font-size: .95rem; color: #444; line-height: 1.7; }
+    .testi-author {
+      margin-top: 24px; display: flex; align-items: center; gap: 12px;
+    }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--moss);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--cream);
+    }
+    .testi-name { font-weight: 500; font-size: .9rem; }
+    .testi-role { font-size: .8rem; color: #888; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--moss);
+      padding: 100px 60px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '♻';
+      position: absolute; font-size: 30rem;
+      opacity: .04; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .cta-section .section-title { color: var(--cream); max-width: 600px; margin: 0 auto 16px; }
+    .cta-section .section-sub { color: rgba(245,239,227,.65); margin: 0 auto 48px; text-align: center; }
+    .cta-form {
+      display: inline-flex; gap: 0;
+      background: rgba(245,239,227,.1); border: 1px solid rgba(245,239,227,.25);
+      border-radius: 50px; padding: 6px 6px 6px 24px;
+      backdrop-filter: blur(8px);
+    }
+    .cta-form input {
+      background: transparent; border: none; outline: none;
+      color: var(--cream); font-size: 1rem;
+      min-width: 260px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cta-form input::placeholder { color: rgba(245,239,227,.45); }
+    .cta-form button {
+      background: var(--ember); color: #fff;
+      border: none; padding: 14px 28px;
+      border-radius: 40px; cursor: pointer;
+      font-size: .95rem; font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s;
+    }
+    .cta-form button:hover { background: #bf4e21; }
+    .cta-note { font-size: .8rem; color: rgba(245,239,227,.45); margin-top: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--forest);
+      padding: 60px 60px 40px;
+      color: rgba(245,239,227,.5);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 12px; }
+    .footer-brand p { font-size: .9rem; line-height: 1.6; max-width: 240px; }
+    .footer-col h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: .75rem; color: var(--mint);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block; color: rgba(245,239,227,.5);
+      text-decoration: none; font-size: .9rem;
+      margin-bottom: 8px; transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--cream); }
+    .footer-bottom {
+      border-top: 1px solid rgba(168,213,181,.1);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .8rem;
+    }
+    .footer-bottom a { color: var(--mint); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      section, .waste-section, .impact-section, .testi-section, .cta-section { padding: 70px 24px; }
+      .impact-band { padding: 24px; flex-wrap: wrap; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(168,213,181,.2); min-width: 45%; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-content { padding: 120px 24px 40px; }
+      .hero-visual { padding: 20px 24px 60px; }
+      .big-circle { width: 260px; }
+      .chip { display: none; }
+      .hiw-grid, .impact-cards, .testi-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .cta-form { flex-direction: column; border-radius: 16px; padding: 12px; }
+      .cta-form input { min-width: unset; margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">to<span>ter</span>.in</div>
+    <ul class="nav-links">
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#waste">What We Collect</a></li>
+      <li><a href="#impact">Our Impact</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Book a Pickup</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texture"></div>
+    <div class="hero-content">
+      <span class="hero-tag">India's Green Champion</span>
+      <h1>Your trash<br>is our <em>treasure.</em></h1>
+      <p class="hero-sub">Book a doorstep recyclable pickup in under 60 seconds. We pay you cash, connect you with certified recyclers, and empower thousands of waste pickers.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">Schedule Free Pickup</a>
+        <a href="#how" class="btn-ghost">See how it works →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="big-circle">
+        <div class="float-chips">
+          <div class="chip"><div class="chip-dot"></div> Pickup booked!</div>
+          <div class="chip"><div class="chip-dot orange"></div> ₹240 earned today</div>
+          <div class="chip"><div class="chip-dot"></div> 18,000+ households</div>
+          <div class="chip"><div class="chip-dot orange"></div> Hyderabad → All India</div>
+        </div>
+        <div class="circle-icon">♻️</div>
+        <div class="circle-label">recycle. earn. repeat.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT BAND -->
+  <div class="impact-band">
+    <div class="stat-item">
+      <div class="stat-num">4,000<span>+</span></div>
+      <div class="stat-label">Tonnes diverted from landfill</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18K<span>+</span></div>
+      <div class="stat-label">Households served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1,200<span>+</span></div>
+      <div class="stat-label">Waste pickers empowered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">140<span>MT</span></div>
+      <div class="stat-label">Recycled every month</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">&lt; 60<span>s</span></div>
+      <div class="stat-label">To book a pickup</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="hiw-grid">
+      <div>
+        <div class="section-tag reveal">How It Works</div>
+        <h2 class="section-title reveal">Recycling,<br>reimagined.</h2>
+        <p class="section-sub reveal">Three simple steps between your door and a cleaner India.</p>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <div>
+              <div class="step-title">Book a slot</div>
+              <div class="step-desc">Visit toter.in or open the app. Choose a pickup time that suits you — it takes less than 60 seconds.</div>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <div>
+              <div class="step-title">We come to you</div>
+              <div class="step-desc">A Toter agent arrives at your door, weighs your sorted recyclables on a certified digital scale.</div>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <div>
+              <div class="step-title">Get paid instantly</div>
+              <div class="step-desc">Receive cash or Paytm on the spot at transparent, fixed rates. No haggling, no surprises.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-card reveal">
+        <div class="card-icon">🌱</div>
+        <div class="card-headline">"Our business<br>is picking up."</div>
+        <div class="card-text">Every pickup you schedule goes to PCB-certified recyclers across India. Your paper becomes new paper. Your plastic, new plastic. Nothing wasted.</div>
+        <div class="card-badge">✓ Certified Recycling Partners</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WASTE TYPES -->
+  <section class="waste-section" id="waste">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <div class="section-tag reveal">What We Collect</div>
+      <h2 class="section-title reveal">Everything recyclable<br>from your home.</h2>
+      <p class="section-sub reveal" style="margin:0 auto;">We collect a wide range of materials — just sort and leave the rest to us.</p>
+    </div>
+    <div class="waste-grid">
+      <div class="waste-card reveal">
+        <span class="waste-emoji">📰</span>
+        <div class="waste-name">Paper</div>
+        <div class="waste-note">Newspapers, cardboard, books</div>
+      </div>
+      <div class="waste-card reveal">
+        <span class="waste-emoji">🧴</span>
+        <div class="waste-name">Plastic</div>
+        <div class="waste-note">Bottles, containers, packaging</div>
+      </div>
+      <div class="waste-card reveal">
+        <span class="waste-emoji">🔧</span>
+        <div class="waste-name">Metal</div>
+        <div class="waste-note">Cans, utensils, scrap iron</div>
+      </div>
+      <div class="waste-card reveal">
+        <span class="waste-emoji">💻</span>
+        <div class="waste-name">E-Waste</div>
+        <div class="waste-note">Old electronics &amp; devices</div>
+      </div>
+      <div class="waste-card reveal">
+        <span class="waste-emoji">🍶</span>
+        <div class="waste-name">Glass</div>
+        <div class="waste-note">Bottles, jars, glassware</div>
+      </div>
+      <div class="waste-card reveal">
+        <span class="waste-emoji">🧃</span>
+        <div class="waste-name">Tetra Packs</div>
+        <div class="waste-note">Juice &amp; milk cartons</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="impact-section" id="impact">
+    <div class="section-tag reveal" style="color:var(--mint)">Our Impact</div>
+    <h2 class="section-title reveal">Waste management<br>done right.</h2>
+    <p class="section-sub reveal">We're not just recycling material — we're rebuilding a broken system.</p>
+    <div class="impact-cards">
+      <div class="impact-card reveal">
+        <div class="impact-icon">🌍</div>
+        <div class="impact-big">4K+</div>
+        <div class="impact-desc">Tonnes of waste permanently diverted from India's overflowing landfills since 2013.</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🤝</div>
+        <div class="impact-big">1,200</div>
+        <div class="impact-desc">Waste pickers earning fair, fixed incomes — formalised and respected through the Toter network.</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🏢</div>
+        <div class="impact-big">10+</div>
+        <div class="impact-desc">Corporate campuses including Flipkart, Infosys, and Google trust Toter for their waste management.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-section">
+    <div class="section-tag reveal">Happy Customers</div>
+    <h2 class="section-title reveal">People who made<br>the <em style="font-family:'Playfair Display',serif;font-style:italic;">switch.</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Booked my first pickup in under a minute. The agent was on time, weighed everything precisely and paid me on the spot. No more negotiating with scrap dealers!</div>
+        <div class="testi-author">
+          <div class="testi-avatar">🙋</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-role">Homemaker, Hyderabad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">We partnered with Toter for our office campus. Our waste footprint has dropped drastically and employees love the sustainability initiative.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">👨‍💼</div>
+          <div>
+            <div class="testi-name">Rajan Mehta</div>
+            <div class="testi-role">Facilities Head, Tech Campus</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">As a waste picker, Toter changed everything. Steady income, fair pricing, and I don't have to roam streets all day. My family eats better now.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">🌿</div>
+          <div>
+            <div class="testi-name">Mohammed Iqbal</div>
+            <div class="testi-role">Toter Network Partner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="section-tag reveal" style="color:var(--mint);text-align:center">Book a Pickup</div>
+    <h2 class="section-title reveal">Ready to clean up<br>your act?</h2>
+    <p class="section-sub reveal">Enter your phone number and we'll reach out to schedule your first free pickup.</p>
+    <div class="cta-form reveal">
+      <input type="tel" placeholder="Your mobile number" />
+      <button>Book My Pickup →</button>
+    </div>
+    <div class="cta-note reveal">Free pickup • Cash on the spot • No spam, ever.</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="nav-logo">to<span>ter</span>.in</span>
+        <p>India's first digital doorstep recycling service. Connecting households, waste pickers, and certified recyclers for a cleaner future.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Service</h4>
+        <a href="#">Book a Pickup</a>
+        <a href="#">Pricing</a>
+        <a href="#">Corporate</a>
+        <a href="#">Download App</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Waste Ventures India. Made with ♻️ in Hyderabad.</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
